@@ -47,3 +47,12 @@ It has heap memory, stack memory and garbage collection mechanism.
         -XX:ConcGCThreads=<N>       Number of concurrent GC threads.
         -XX:ParallelGCThreads=<N>   Number of parallel GC threads.
 
+✅ Use G1GC if:
+✔ Application has heap sizes larger than 4GB.
+✔ You need predictable pause times (e.g., real-time apps, web servers).
+✔ You are running Java 9+ (G1GC is default).
+
+❌ Avoid G1GC if:
+✖ Application has very small heap (<4GB) (use Parallel GC instead).
+✖ You need maximum throughput (Parallel GC may be better).
+
