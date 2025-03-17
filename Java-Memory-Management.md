@@ -33,8 +33,17 @@ It has heap memory, stack memory and garbage collection mechanism.
 
    * G1 Garbage Collector (G1GC)
         * G1GC is low latency, region based garbage collector. It is default GC Java 9 onwards
+        * Instead of fix continuous regions, GC divides the heap memory into multiple small regions.
+        * It has Young Generation, PermGen, Humongous(**For very large objects (larger than 50% of a region)**) and unused(**Free memory that JVM can allocate when needed.**) regions. Heap is divided into 1MB to 32MB size each regions, depending on total heap size
+        * Concurrent garbage collection reduces "Stop-The-World" (STW) pauses.
+        * Automatically prioritizes GC on the most garbage-filled regions first (hence "Garbage First").
+        * It is default Java 9 onwards but can enable explicitly using  **-XX:+UseG1GC**
 
-    * G1 Garbage collector (GIGC)
-        * G1GC is low latency, region based garbage collector. It is default GC Java 9 onwards
-        * Instead of fix continuous regions, GC divides the heap memory into multiple small regions. 
-        * It has Young Generation, PermGen, Humongous and unused regions
+        Important JVM options for G1GC tuning
+        -XX:MaxGCPauseMillis=<N>  ( Target GC pause time (default: 200ms))
+        -XX:InitiatingHeapOccupancyPercent=<N>.   (When to trigger GC (default: 45% of heap).
+        -XX:G1HeapRegionSize=<N>    (Region size (default: 1MB to 32MB, set automatically))
+        -XX:+G1UseAdaptiveIHOP       (Dynamically adjust InitiatingHeapOccupancyPercent (default: enabled))
+        -XX:ConcGCThreads=<N>       Number of concurrent GC threads.
+        -XX:ParallelGCThreads=<N>   Number of parallel GC threads.
+
