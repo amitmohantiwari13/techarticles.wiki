@@ -31,6 +31,9 @@ It has heap memory, stack memory and garbage collection mechanism.
         * Suitable for batch processing or high-throughput applications.
         * Enable GC option by setting up - **-XX:+UseParallelGC**
 
+   * G1 Garbage Collector (G1GC)
+        * G1GC is low latency, region based garbage collector. It is default GC Java 9 onwards
+
     * G1 Garbage collector (GIGC)
         * G1GC is low latency, region based garbage collector. It is default GC Java 9 onwards
         * Instead of fix continuous regions, GC divides the heap memory into multiple small regions. 
