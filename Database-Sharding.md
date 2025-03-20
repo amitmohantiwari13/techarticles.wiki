@@ -5,6 +5,7 @@ Database sharding is process for storing large amount of data across multiple ma
 # Sharding Strategies
 
 **Range-based Sharding** - Data is divided based on value ranges of a sharding key.
+
 Pros
 * Simple to implement and understand 
 * Easy to query ranges of data.
@@ -14,6 +15,7 @@ Cons :
 * Uneven distribution over time.
 
 **Hash-based Sharding** - A hash function is applied to the sharding key and the result decides the shard.
+
 Pros
 * Avoids hotspots.
 * Even distribution of data
@@ -24,6 +26,7 @@ Cons
 Data movement is costly when scaling.
 
 **Geo-based Sharding (or Location-based)** - Data is sharded based on geographic location.
+
 Pros
 * Optimized latency.
 * Complies with data residency regulations (like GDPR).
@@ -33,6 +36,7 @@ Cons
 * Balancing load can be tricky if regions have uneven traffic
 
 **Feature-based (or Entity-based) Sharding** - Different features or services use separate shards.
+
 Pros
 * Decouples unrelated datasets.
 * Scales different services independently.
@@ -42,6 +46,7 @@ Cons
 * Cross-feature transactions are slow
 
 **Directory based sharding(Lookup table)**  - A mapping table keeps track of which data resides on which shard.
+
 Pros:
 * Complete control over data placement.
 * Flexibility to move data easily.
@@ -53,7 +58,11 @@ Cons:
 ## How to choose the right sharding strategy: 
 
 **Workload:** Is it read-heavy? Write-heavy? Range queries?
+
 **Growth patterns:** Will data grow evenly?
+
 **Query patterns:** Will you mostly fetch by ID or do complex joins?
+
 **Scalability needs:** How often will you add shards?
+
 **Geography:** Are there location constraints?
